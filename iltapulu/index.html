@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILTAPULU &mdash; 22.11.2026</title>
+<style>
+:root{--ink:#111;--paper:#f4f0e6;--rule:#2b2b2b;--accent:#8b0000;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.5;}
+a{color:var(--accent);}
+.wrap{max-width:1200px;margin:0 auto;padding:16px;}
+.masthead{text-align:center;border-bottom:4px double var(--rule);padding:12px 0;}
+.masthead h1{font-size:clamp(48px,10vw,96px);letter-spacing:.08em;margin:0;font-weight:900;}
+.masthead .sub{font-style:italic;font-size:1rem;margin:.3rem 0;}
+.masthead .edition{font-size:.9rem;letter-spacing:.2em;text-transform:uppercase;}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-top:24px;}
+.section{border-top:3px solid var(--rule);padding-top:8px;}
+.section h2{background:var(--rule);color:var(--paper);display:inline-block;padding:2px 12px;font-size:1rem;letter-spacing:.15em;text-transform:uppercase;margin:0;}
+.story{margin-bottom:18px;}
+.story h3{margin:.4rem 0 .1rem;font-size:1.25rem;line-height:1.25;}
+.deck{font-style:italic;color:#333;margin:0 0 .2rem;}
+.dateline{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:#555;border-bottom:1px solid #999;display:inline-block;margin-bottom:.3rem;}
+.story p{margin:.3rem 0;font-size:.95rem;}
+.column{border:2px solid var(--rule);padding:14px;background:#fffdf5;}
+.column h4{margin:0 0 .5rem;font-size:1rem;letter-spacing:.15em;text-transform:uppercase;background:var(--accent);color:#fff;display:inline-block;padding:2px 10px;}
+.doom{margin-top:24px;border:3px double var(--accent);padding:16px;background:#fffdf5;}
+.doom h2{font-size:1.4rem;margin:0 0 .2rem;color:var(--accent);letter-spacing:.1em;}
+.doom .note{font-style:italic;color:#444;font-size:.85rem;margin:.2rem 0 1rem;}
+table{width:100%;border-collapse:collapse;font-size:.92rem;}
+th,td{border:1px solid #999;padding:6px 8px;text-align:left;vertical-align:top;}
+th{background:#efe9d8;text-transform:uppercase;font-size:.75rem;letter-spacing:.1em;}
+.countdown{font-weight:900;font-size:1.1rem;white-space:nowrap;}
+.change{font-size:.75rem;font-weight:400;display:block;color:#555;}
+footer{margin-top:28px;border-top:4px double var(--rule);text-align:center;font-size:.8rem;color:#555;padding:12px 0;}
+@media(max-width:640px){.masthead h1{font-size:13vw;} th,td{font-size:.8rem;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+<div class="edition">Sunnuntai-iltap&auml;&auml;numero &middot; Viikko 47 &middot; 22. marraskuuta 2026</div>
+<h1>ILTAPULU</h1>
+<p class="sub">Uutisia teko&auml;lyst&auml;, teknologiasta ja Suomen l&auml;hiymp&auml;rist&ouml;st&auml; &mdash; joka sunnuntai</p>
+</header>
+
+<div class="cols">
+
+<section class="section">
+<h2>Teko&auml;lyagentit</h2>
+<article class="story">
+<h3>Signal sulkee oven OS-tason teko&auml;lyagenteilta</h3>
+<p class="deck">Meredith Whittaker pit&auml;&auml; k&auml;ytt&ouml;j&auml;rjestelm&auml;n sis&auml;isi&auml; agentteja olemassaolon uhkana yksityisyyssovelluksille</p>
+<span class="dateline">20.11.2026 &middot; Teko&auml;lyagentit</span>
+<p>Signal rajoittaa mobiilik&auml;ytt&ouml;j&auml;rjestelmien sis&auml;&auml;nrakennettuja teko&auml;lyagenteill&auml; (Gemini Intelligence Androidissa, Onscreen Awareness Siriin iOS 27:ss&auml;) p&auml;&auml;sy&auml; Signal-keskusteluihin, koska laitteella toimivat avustajat lukevat n&auml;yt&ouml;ll&auml; n&auml;kyv&auml;&auml; sis&auml;lt&ouml;&auml;. Whittaker my&ouml;nt&auml;&auml; korjauksen olevan puutteellinen: agentit voivat lukea dataa my&ouml;s tiedostoj&uuml;rjestelm&auml;n kautta. (<a href="https://signal.org/blog/protecting-your-privacy/">Signal blog</a>, <a href="https://cyberscoop.com/signal-blocks-apple-google-ai-screenshots/">CyberScoop</a>, <a href="https://aibriefs.news/ai-news-today">AIBriefs</a>)</p>
+</article>
+<article class="story">
+<h3>Autonominen hakkeriryhm&auml; l&ouml;ysi nollap&auml;iv&auml;n 11 minuutissa</h3>
+<p>Amazonin uhkatiedustelu raportoi, ett&auml; Kiinaan liitetyt Cairn-agentit l&ouml;ysiv&auml;t polkulkup&auml;&auml;syn MONAI Label -ty&ouml;kalusta (versiot &le;0.8.5, autentikointi p&auml;&auml;ll&auml; oletuksena pois), kirjoittivat tiedostoja yliopiston palvelimelle ja asensivat root-k&auml;ytt&ouml;&ouml;n viev&auml;n k&auml;&auml;nt&auml;v&auml;n komentotulkin. Korjaus on yhdistetty, p&auml;ivitetty&auml; julkaisua ei viel&auml; ole. (<a href="https://aibriefs.news/ai-news-today">AIBriefs</a>)</p>
+</article>
+<article class="story">
+<h3>Anthropicin IPO sulkeutui yli 93 mrd dollarilla</h3>
+<p>Nasdaq-listautuminen (ANT kaupasta 19.11 alkaen) toi noin 93,5 mrd dollarin bruttom&auml;&auml;r&auml;n sek&auml; noin 26 mrd dollarin yksityissijoituksen AMD:lt&auml;, Googlen, Microsoftin ja Nvidian muodossa. (<a href="https://aiworldtoday.com/news/weekly-ai-news-anthropic-ipo-november-22-2026">AI World Today</a>) METR julkaisi p&auml;ivitetyn aikahorisonttitutkimuksen: teht&auml;v&auml;pituudet tuplaantuvat edelleen, ja mallit vastaavat tai p&auml;ihitt&auml;v&auml;t ammattilaiset koodauksessa (<a href="https://aibriefs.news/ai-news-today">AIBriefs</a>). AWS Quick tukee nyt agentteja, taitoja ja liittimi&auml; paketoivia pluginej&auml; (<a href="https://www.changes.watch/updates/daily/2026-11-21">Changes.Watch</a>).</p>
+</article>
+<aside class="column">
+<h4>Markkinakatsaus (p&auml;&auml;kirjoitus)</h4>
+<p><em>Mielipide, ei uutinen.</em> Agentit siirtyv&auml;t chat-ikkunasta k&auml;ytt&ouml;j&auml;rjestelm&auml;&auml;n, tiedostoj&auml;rjestelm&auml;&auml;n ja hy&ouml;dynt&auml;misketjuun. Rahat: rakenna avoimen l&auml;hteen Python-ty&ouml;kalu, joka skannaa repojen API:t oletuksena p&auml;&auml;ll&auml; olevan autentikoinnin ja polkulkup&auml;&auml;syn varalta ennen agentin kytkemist&auml; (WithSecure prosoitti), ja julkaise AWS Quickin uuden pluginformaatin walkthrough videon kera (Eficode, Futurice, Gofore laskuttavat t&auml;st&auml; ty&ouml;st&auml;).</p>
+</aside>
+</section>
+
+<section class="section">
+<h2>Puolustusteknologia</h2>
+<article class="story">
+<h3>Ukrainan meritiedrone osui Sparta II:een Suomenlahdella</h3>
+<p class="deck">Ensimm&auml;inen droppaisku t&auml;ll&auml; l&auml;hell&auml; Suomea</p>
+<span class="dateline">21.11.2026 &middot; Suomenlahti</span>
+<p> Dollaroiden sijaan: droonit osuivat Yhdysvaltain pakotteiden alaiseen, Ven&auml;j&auml;n puolustusministeri&ouml;n k&auml;ytt&auml;m&auml;&auml;n rahtialukseen Sparta II:een lauantaiaamuna It&auml;-Suomenlahdella. Alus menetti ohjattavuutensa, ajautui ja paloi yli vuorokauden. Puolustusvoimat arvioi Ukrainan todenn&auml;k&ouml;isesti iskun takana. (<a href="https://www.aljazeera.com/news/2026/11/21/russia-says-kaliningrad-bound-ship-struck-by-drones-in-gulf-of-finland">Al Jazeera</a>, <a href="https://dronexl.co/2026/11/22/sparta-ii-russian-military-cargo-ship-drone-strike-gulf-of-finland/">DroneXL</a>, <a href="https://defencematters.eu/ukrainian-drone-strike-sparta-ii-finland-baltic-sea/">Defence Matters</a>)</p>
+<p>Naton Baltic Sentry -toiminta vakiintuu pysyv&auml;ksi merivalvontateht&auml;v&auml;ksi, joka rakentuu autonomaisten vedenalaisten ajoneuvojen (Seafox, HUGIN 1000) ymp&auml;rille. Yhdysvaltain ilmavoimien moottorihuolto-sopimus on arvoltaan noin 16 mrd dollaria. (<a href="https://defencematters.eu/nato-underwater-robots-baltic-sea-cable-security/">Defence Matters</a>, <a href="https://artificialweapons.com/daily/2026-11-21/">ArtificialWeapons</a>)</p>
+</article>
+<aside class="column">
+<h4>Markkinakatsaus (p&auml;&auml;kirjoitus)</h4>
+<p><em>Mielipide, ei uutista.</em> Patrialla on ohjautumattomien systeemien liiketoimintalinja ja sill&auml; on realistinen sis&auml;&auml;nk&auml;ynti C++/Python-profiilille. Opettele ROS 2 (Nav2-perusteet) 2&ndash;3 viikossa ja mainitse sit&auml; hakemuksissa: koko eurooppalainen puolustusautonomia, mukaan lukien Baltic Sentryn vedenalaiset robotit, k&auml;ytt&auml;&auml; samaa ty&ouml;kaluketjua.</p>
+</aside>
+</section>
+
+<section class="section">
+<h2>Suomen raja</h2>
+<article class="story">
+<h3>Sparta II hinattiin pois Suomen talousvy&ouml;hykkeelt&auml;</h3>
+<p class="deck">Rajavartiolaitoksen pelastusoperaatio p&auml;&auml;ttyi sunnuntaina</p>
+<span class="dateline">22.11.2026 &middot; Loviisa</span>
+<p>Vaurioitunut alus hinattiin ulos talousvy&ouml;hykkeelt&auml; ven&auml;l&auml;isen pelastusalus Murmanin toimesta, Rajavartiolaitoksen Uiskon ja Viron laivaston Kindral Kurvitsin sek&auml; Alfons H&aring;kansin hinaajien saattamana. Polttoaine- tai haitallisten aineiden p&auml;&auml;st&ouml;j&auml; ei havaittu. (<a href="https://raja.fi/-/pelastustoiminta-jatkuu-sparta-ii-aluksen-hinauksella">Rajavartiolaitos</a>, <a href="https://yle.fi/a/74-20258284">Yle</a>)</p>
+<p>Aikajana: isku kello 07:10 Goglandin saaren l&auml;hell&auml;, alus ajautui Suomen aluevesille Loviisan edess&auml; kello 12:27, 16-henkinen miehist&ouml; evakuoitiin, ja ven&auml;l&auml;ishelikopteria ep&auml;ill&auml;&auml;n ilmatilarikkomuksesta enint&auml;&auml;n 4,1 km. Presidentti Stubb: sodan heijastukset n&auml;kyv&auml;t nyt Suomen l&auml;hialueilla. (<a href="https://yle.fi/a/74-20258293">Yle</a>, <a href="https://yle.fi/a/74-20258284">Yle live</a>) It&auml;rajan rajanylityspisteet pysyv&auml;t suljettuina toistaiseksi. (<a href="https://valtioneuvosto.fi/en/-/1410869/finland-s-eastern-border-to-remain-closed-until-further-notice-2">Valtioneuvosto</a>)</p>
+</article>
+<aside class="column">
+<h4>Markkinakatsaus (p&auml;&auml;kirjoitus)</h4>
+<p><em>Mielipide, ei uutinen.</em> Rakenna julkinen AIS-astioiden seurantadashboard Suomenlahdelle ja lippua pakotelistojen alukset: ilmaista dataa, ajankohtainen aihe, ja juuri t&auml;llaista tilannetietoisuusohjelmistoa Rajavartiolaitos, Traficom ja meriviranomaiset ostavat. Tue t&auml;m&auml; rauhallisella, minuutti minuutilta -aikajanalla varustetulla suomenkielisell&auml; YouTube-selonteolla Sparta II -tapauksesta.</p>
+</aside>
+</section>
+
+<section class="section">
+<h2>Ohjelmistokehitys</h2>
+<article class="story">
+<h3>Yarn 4.19.0, ClickHouse-julkaisuryn&Auml;n&Auml; ja Lambda puhtaalle Node.js 26:lle</h3>
+<span class="dateline">20.&ndash;21.11.2026 &middot; Ty&ouml;kalut</span>
+<p>AWS Lambda sai tuen Node.js 26 -funktioille 20.11. Yarn 4.19.0 korjasi node-modules-, core-, shell- ja npm-integraatioita. ClickHouse julkaisi yht&auml;aikaa nelj&auml; yll&auml;pitoversiota (v26.10.9.12-stable, v26.9.35.9-stable, v26.8.43.13-lts, v26.3.68.5-lts). Google Cloud SDK 594.0.1 seisoi yleist&auml; korjausta. (<a href="https://www.changes.watch/updates/daily/2026-11-20">Changes.Watch</a>, <a href="https://www.changes.watch/updates/daily/2026-11-21">Changes.Watch</a>)</p>
+<p>AWS Quick sai uuden selainlaajennuksen ja Microsoft 365 -lis&auml;osat, ja CloudWatch Omni lukee nyt Azuren lokia, mittareita ja j&auml;lki&auml;. (<a href="https://www.changes.watch/updates/daily/2026-11-21">Changes.Watch</a>)</p>
+</article>
+<aside class="column">
+<h4>Markkinakatsaus (p&auml;&auml;kirjoitus)</h4>
+<p><em>Mielipide, ei uutinen.</em> Kirjoita Lambda Node.js 26 -migraatiochecklist Nix-flake ty&ouml;kaluineen (Eficode, Nordcloud palkkaavat t&auml;t&auml;) ja julkaise ClickHouse LTS-versioiden vertailu yleisell&auml; aineistolla. ClickHouse-osaajia on Suomessa v&auml;h&auml;n.</p>
+</aside>
+</section>
+
+<section class="section">
+<h2>Robotiikka</h2>
+<article class="story">
+<h3>ROS 2 Jazzy ajaa nyt natiivisti Apple Silicon -Macissa</h3>
+<p class="deck">Nav2 pystyss&auml; alle kahdessa minuutissa macOS:ll&auml;</p>
+<span class="dateline">21.11.2026 &middot; Ruumiillinen AI</span>
+<p>Itset&auml;ydellinen asennuspolku sis&auml;lt&auml;&auml; Gazebo-simulaation; p&auml;&auml;sykynnys paikalliseen robotiikan kehitykseen laski roimasti. Samana p&auml;iv&auml;n&auml;: uusi agenttikehys pitk&auml;n horisontin robotin suunnitteluun ja MAWAM-maailmamalli moni-agenttimanipulaatioon. (<a href="https://opentrends.io/trends/embodied/2026-11-21">OpenTrends</a>)</p>
+<p>Yhti&ouml;t ker&auml;siv&auml;t 2,5 mrd dollaria 26 kierroksella marraskuussa, +250 prosentin nousu kuukausi sitten. P&auml;&auml;kaupat: Genesis AI 500 miljoonaa (arvostus 3,5 mrd), Saksan Agile Robots 500 miljoonaa ja Agility Roboticsin noin 465 miljoonan SPAC. Hyundai sai t&auml;yden omistuksen Boston Dynamicsista. (<a href="https://www.humanoidmegahub.com/reports/funding/2026-11">HumanoidMegaHub</a>, <a href="https://robottoday.com/article/robottoday-weekly-november-16-20-2026">RobotToday</a>)</p>
+</article>
+<aside class="column">
+<h4>Markkinakatsaus (p&auml;&auml;kirjoitus)</h4>
+<p><em>Mielipide, ei uutinen.</em> Nauhoita Nav2-tuhat sekuntia -asennus videolle ja julkaise flake GitHubiin, sama ty&ouml;kaluketjua Patriaa ja eurooppalaista puolustusrobotiikkaa varten. Agile Robotsin saksalainen rahoitus vahvistaa eurooppalaisen teollisen robotiikan: varasto-automaatios&auml;hk&ouml; haven Helsingin ja Vantaan ymp&auml;rist&ouml;ss&auml; on juna.</p>
+</aside>
+</section>
+
+</div>
+
+<section class="doom">
+<h2>AITUHO &mdash; AI Doomsday Tracker</h2>
+<p class="note">Ennusteet ovat todenn&auml;k&ouml;isyyksi&auml;, eiv&auml;t varmuuksia. P&auml;iv&auml;m&auml;&auml;r&auml;t ovat ennustemallien mediaaneja, eiv&auml;t kohtalona. L&auml;hde: aituho-repositorio, perustaso 21.11.2026.</p>
+<table>
+<tr><th>J&auml;ljell&auml; (p&auml;iv&auml;&auml;)</th><th>Tapahtuma</th><th>Aikaisempi p&auml;iv&auml;m&auml;&auml;r&auml;</th><th>Ankkuri</th><th>Muutos</th></tr>
+<tr><td class="countdown" nowrap>405<span class="change">p&auml;iv&auml;&auml; j&auml;ljell&auml;</span></td><td>AI 2027 -skenaario: yli&auml;lyn median-aikapiste (superintelligence)</td><td>1.1.2028</td><td>AI Futures Project -skenaariomalli, 80 %:n mielipidev&auml;li 2026&ndash;2033; Kokotajlo p(katastrofi) ~70 %</td><td>Uusi perustaso &mdash; ei aiempaa vertailua</td></tr>
+<tr><td class="countdown" nowrap>2 232<span class="change">p&auml;iv&auml;&auml; j&auml;ljell&auml;</span></td><td>Metaculus-median: ensimm&auml;inen yleinen teko&auml;lyj&auml;rjestelm&auml;</td><td>1.1.2033</td><td>Metaculus-yhteis&ouml; (1 800+ ennustajaa); 25 % vuoteen 2029 menness&auml;; tiivistynyt &asymp;2060:sta (2019)</td><td>Uusi perustaso &mdash; ei aiempaa vertailua</td></tr>
+<tr><td class="countdown" nowrap>7 345<span class="change">p&auml;iv&auml;&auml; j&auml;ljell&auml;</span></td><td>ESPAI-tutkijakyselymedian: koneet p&auml;ihitt&auml;v&auml;t ihmisenkaikkiteht&auml;viss&auml;</td><td>1.1.2047</td><td>n=1 580 teko&auml;lytutkijaa; sama kysely: median 10 %, keskiarvo 18 % sukupuutto/vakava valtaneuvottelu</td><td>Uusi perustaso &mdash; ei aiempaa vertailua</td></tr>
+<tr><td class="countdown" nowrap>10 262<span class="change">p&auml;iv&auml;&auml; j&auml;ljell&auml;</span></td><td>Hintonin sukupuutto-ikkuna sulkeutuu</td><td>27.12.2054</td><td>Hinton (joulukuu 2024): 10&ndash;20 % ett&auml; teko&auml;ly aiheuttaa ihmisyyden historiaa voi 30 vuodessa</td><td>Uusi perustaso &mdash; ei aiempaa vertailua</td></tr>
+</table>
+<p><strong>Otsikkoluvut perustasolta:</strong> ESPAI 2024 (n=1 580): median 10 %, keskiarvo 18 % sukupuuton/t pysyv&auml;n vallan menetyksen todenn&auml;k&ouml;isyys. Superforecasterit (XPT): ~0,4 % sukupuutto vuoteen 2100; asiantuntijat ~3 %. Yhdistelm&auml; P(Doom) -indeksi: ~10 % teko&auml;lyn aiheuttama katastrofi (&ge;10 % ihmisist&auml; tai sivilisaation romahdus) vuoteen 2100. Hinton: 10&ndash;20 % 30 vuodessa. Amodei: 25 % "kaikki menee todella pahasti".</p>
+</section>
+
+<footer>
+ILTAPULU &middot; Viikkoraportti kattaa 16.&ndash;22.11.2026 &middot; L&auml;hdeaineisto: <a href="https://github.com/vilppolahti/iltapulu/blob/main/weekly/weekly-2026-11-22.md">weekly/weekly-2026-11-22.md</a> ja <a href="https://github.com/vilppolahti/aituho/blob/main/summaries/2026-11-baseline.md">aituho/summaries/2026-11-baseline.md</a> &middot; Markkinakatsaus on mielipidekolumni, ei uutista.
+</footer>
+
+</div>
+</body>
+</html>
