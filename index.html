@@ -2,10 +2,357 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Under Construction</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pessi Vilppolahti — The Vilppolahti Burger 🍔</title>
+<meta name="description" content="The professional CV of Pessi Jarno Vilppolahti, served fresh as a burger. Scroll to deconstruct it layer by layer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#241407;
+    --bg2:#120a04;
+    --bun1:#f7b955;
+    --bun2:#dd8f2c;
+    --lettuce:#6fbf3f;
+    --lettuce-d:#4f9427;
+    --tomato:#f0503c;
+    --tomato-d:#c93322;
+    --cheese:#ffc81e;
+    --patty1:#7a4a21;
+    --patty2:#4a2a0e;
+    --cream:#fff6e6;
+    --ink:#2b1a0c;
+    --accent:#ffd23f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 800px at 50% -10%, #4a2c10 0%, transparent 60%),
+      radial-gradient(900px 700px at 50% 110%, #3a2410 0%, transparent 55%),
+      linear-gradient(var(--bg1), var(--bg2));
+    color:var(--cream);
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:var(--ink)}
+
+  /* ---------- fixed stage: plate + burger ---------- */
+  .stage{position:fixed;inset:0;z-index:5;pointer-events:none;display:flex;align-items:center;justify-content:center}
+  .plate{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-42%);
+    width:min(560px,86vw);height:min(560px,86vw);border-radius:50%;
+    background:radial-gradient(ellipse at 50% 42%, #fdf8ec 0%, #e8dfca 55%, #c9bda2 100%);
+    box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 -14px 30px rgba(0,0,0,.12);
+    opacity:.96;
+  }
+  .plate::after{content:'';position:absolute;inset:9%;border-radius:50%;border:3px dashed rgba(120,90,50,.35)}
+  .burger{position:relative;width:min(400px,64vw);height:300px}
+  .layer{position:absolute;left:50%;top:50%;width:100%;will-change:transform;transform:translate(-50%,-50%)}
+
+  .top-bun{
+    height:96px;border-radius:160px 160px 22px 22px;
+    background:linear-gradient(180deg,#ffcf7d 0%,var(--bun1) 38%,var(--bun2) 100%);
+    box-shadow:inset 0 -12px 22px rgba(120,60,0,.35), inset 0 10px 18px rgba(255,255,255,.35);
+  }
+  .seed{position:absolute;width:15px;height:9px;border-radius:50%;background:#fff3d0;box-shadow:0 1px 1px rgba(120,70,0,.4)}
+  .lettuce{height:24px;border-radius:8px;background:linear-gradient(180deg,#93dd63,var(--lettuce) 60%,var(--lettuce-d));width:104%}
+  .lettuce::after{
+    content:'';position:absolute;top:100%;left:0;width:100%;height:16px;
+    background:radial-gradient(circle at 12px 0,var(--lettuce-d) 10px,transparent 11px);
+    background-size:26px 16px;background-repeat:repeat-x;
+  }
+  .tomato{height:28px;width:96%;border-radius:14px;background:linear-gradient(180deg,#ff7a63,var(--tomato) 55%,var(--tomato-d));box-shadow:inset 0 4px 6px rgba(255,255,255,.35), inset 0 -5px 8px rgba(120,10,0,.35)}
+  .cheese{height:20px;background:linear-gradient(180deg,#ffd95e,var(--cheese));width:100%}
+  .cheese::after{
+    content:'';position:absolute;top:100%;left:0;width:100%;height:18px;
+    background:radial-gradient(circle at 14px 0,var(--cheese) 11px,transparent 12px);
+    background-size:52px 18px;background-repeat:repeat-x;
+  }
+  .patty{
+    height:58px;border-radius:28px;
+    background:linear-gradient(180deg,#8a5527,var(--patty1) 45%,var(--patty2));
+    box-shadow:inset 0 6px 10px rgba(0,0,0,.45), inset 0 -6px 10px rgba(255,190,120,.15);
+  }
+  .patty::before{
+    content:'';position:absolute;inset:8px 12px;border-radius:20px;opacity:.28;
+    background:radial-gradient(circle at 8px 8px,#2e1808 4px,transparent 5px);
+    background-size:26px 20px;
+  }
+  .bottom-bun{
+    height:64px;border-radius:20px 20px 150px 150px;
+    background:linear-gradient(180deg,var(--bun1),var(--bun2) 70%,#c07a1e);
+    box-shadow:inset 0 10px 16px rgba(255,255,255,.25), inset 0 -10px 18px rgba(120,60,0,.4);
+  }
+
+  /* steam wisps, visible only while the burger is assembled */
+  .steam{position:absolute;left:50%;top:-70px;width:14px;height:70px;border-radius:50%;
+    background:linear-gradient(180deg,transparent,rgba(255,255,255,.75),transparent);
+    filter:blur(6px);opacity:0;animation:rise 2.6s ease-in-out infinite}
+  .steam.s1{transform:translateX(-46px)}
+  .steam.s2{transform:translateX(-6px);animation-delay:.9s}
+  .steam.s3{transform:translateX(34px);animation-delay:1.7s}
+  @keyframes rise{0%{opacity:0;translate:0 18px}35%{opacity:.8}100%{opacity:0;translate:0 -26px}}
+
+  /* ---------- intro ---------- */
+  .intro{
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:2rem;position:relative;z-index:10;pointer-events:none;
+  }
+  .intro h1{
+    font-family:'Luckiest Guy',cursive;font-size:clamp(2.6rem,9vw,6.5rem);line-height:.95;
+    color:var(--accent);text-shadow:0 6px 0 #b3541e, 0 12px 30px rgba(0,0,0,.6);
+    letter-spacing:.02em;transform:rotate(-2deg);
+  }
+  .intro p{margin-top:1.2rem;font-size:clamp(1rem,2.6vw,1.4rem);font-weight:700;color:var(--cream);opacity:.92}
+  .intro .scroll-cue{margin-top:2.4rem;font-size:1rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);animation:bob 1.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+
+  /* ---------- sections / cards ---------- */
+  section{position:relative;z-index:10;min-height:105vh;display:flex;align-items:center;padding:4rem 6vw}
+  section:nth-of-type(odd){justify-content:flex-start}
+  section:nth-of-type(even){justify-content:flex-end}
+  .card{
+    width:min(560px,92vw);background:var(--cream);color:var(--ink);
+    border-radius:26px;padding:2.2rem 2.4rem;
+    box-shadow:0 24px 60px rgba(0,0,0,.5), 0 4px 0 rgba(0,0,0,.25);
+    border:4px solid #2b1a0c;
+    opacity:0;transform:translateY(60px) scale(.85) rotate(-3deg);
+    transition:opacity .55s ease, transform .55s cubic-bezier(.2,1.4,.4,1);
+  }
+  .card.show{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}
+  .card .emoji{font-size:2.6rem;line-height:1;display:block;margin-bottom:.4rem}
+  .card h2{font-family:'Luckiest Guy',cursive;font-size:clamp(1.6rem,4.5vw,2.3rem);color:#b3541e;margin-bottom:.8rem;letter-spacing:.02em}
+  .card h3{font-size:1.05rem;font-weight:900;margin:1rem 0 .3rem;color:#7a3c12}
+  .card p, .card li{font-size:1rem;line-height:1.55}
+  .card ul{margin:.4rem 0 0 1.2rem}
+  .card .meta{font-weight:900;color:#a05a1e;font-size:.9rem;text-transform:uppercase;letter-spacing:.08em}
+  .card a{color:#c93322;font-weight:900;text-decoration:none;border-bottom:3px solid #ffd23f}
+  .card a:hover{background:#ffd23f}
+  .tag{display:inline-block;background:#2b1a0c;color:var(--accent);font-weight:900;font-size:.78rem;border-radius:999px;padding:.28rem .7rem;margin:.18rem .25rem .18rem 0}
+  .big-name{font-family:'Luckiest Guy',cursive;font-size:clamp(2rem,6vw,3.2rem);color:#2b1a0c;line-height:1}
+  .links{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.5rem}
+  .pill{background:#2b1a0c;color:var(--cream)!important;border:none!important;border-radius:999px;padding:.45rem .9rem;font-weight:900;font-size:.85rem}
+  .pill:hover{background:#c93322!important}
+
+  /* ---------- side nav ---------- */
+  .nav{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:12px}
+  .nav button{
+    width:16px;height:16px;border-radius:50%;border:3px solid var(--accent);background:transparent;cursor:pointer;padding:0;
+    transition:background .3s, transform .3s;
+  }
+  .nav button.active{background:var(--accent);transform:scale(1.25)}
+  .nav button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+  .progress{position:fixed;top:0;left:0;height:6px;background:linear-gradient(90deg,var(--accent),var(--tomato));width:0%;z-index:30}
+  .hint{
+    position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:20;
+    font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;color:var(--accent);
+    background:rgba(20,10,4,.7);padding:.5rem 1rem;border-radius:999px;border:2px solid rgba(255,210,63,.4);
+    transition:opacity .4s;white-space:nowrap;
+  }
+
+  @media (max-width:760px){
+    section{justify-content:center!important;padding:4rem 5vw}
+    .card{padding:1.6rem 1.4rem}
+    .nav{right:8px;gap:9px}
+    .nav button{width:12px;height:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .card{opacity:1;transform:none;transition:none}
+    .steam,.intro .scroll-cue{animation:none}
+  }
+</style>
 </head>
 <body>
-<h1>Under construction</h1>
-<p>Coming soon.</p>
+
+<div class="progress" id="progress"></div>
+
+<!-- fixed burger stage -->
+<div class="stage" aria-hidden="true">
+  <div class="plate"></div>
+  <div class="burger" id="burger">
+    <div class="steam s1"></div><div class="steam s2"></div><div class="steam s3"></div>
+    <div class="layer top-bun" data-i="0" id="topbun"></div>
+    <div class="layer lettuce" data-i="1"></div>
+    <div class="layer tomato" data-i="2"></div>
+    <div class="layer cheese" data-i="3"></div>
+    <div class="layer patty" data-i="4"></div>
+    <div class="layer bottom-bun" data-i="5"></div>
+  </div>
+</div>
+
+<nav class="nav" id="nav" aria-label="Sections"></nav>
+<div class="hint" id="hint">🍔 scroll to take it apart ↓</div>
+
+<!-- intro -->
+<header class="intro">
+  <h1>THE VILPPOLAHTI<br>BURGER</h1>
+  <p>A CV served fresh — one layer per scroll.</p>
+  <div class="scroll-cue">▼ deconstruct ▼</div>
+</header>
+
+<!-- 1 · top bun · hero -->
+<section data-i="0">
+  <article class="card">
+    <span class="emoji">🍞</span>
+    <div class="big-name">Pessi Jarno Vilppolahti</div>
+    <p class="meta">IT/ICT Software Developer · Vantaa, Finland</p>
+    <p style="margin-top:.8rem">Builder of customer-facing apps and end-to-end software, with a soft spot for <b>AI agents</b> and rock-solid classical programming. Critical thinker, detail-obsessed, fast learner.</p>
+    <div class="links">
+      <a class="pill" href="mailto:pessi.vilppolahti@gmail.com">✉ pessi.vilppolahti@gmail.com</a>
+      <a class="pill" href="tel:+358409391627">📞 +358 40 939 1627</a>
+      <a class="pill" href="https://linkedin.com/in/vilppes">in /vilppes</a>
+      <a class="pill" href="https://github.com/vilppolahti">gh /vilppolahti</a>
+    </div>
+  </article>
+</section>
+
+<!-- 2 · lettuce · summary -->
+<section data-i="1">
+  <article class="card">
+    <span class="emoji">🥬</span>
+    <h2>Professional Summary</h2>
+    <p>IT/ICT software developer with extensive expertise in <b>customer-facing applications</b> and end-to-end delivery. A distinctive edge where <b>modern AI tooling</b> meets time-tested coding principles.</p>
+    <p style="margin-top:.6rem">Known for critical thinking, obsessive attention to detail, and rapid adaptation to emerging tech — translating complexity into <b>measurable business value</b>.</p>
+  </article>
+</section>
+
+<!-- 3 · tomato · experience -->
+<section data-i="2">
+  <article class="card">
+    <span class="emoji">🍅</span>
+    <h2>Work Experience</h2>
+    <h3>Software Developer — Free-Laskutus Oy, Helsinki</h3>
+    <p class="meta">Nov 2018 – Dec 2019</p>
+    <ul>
+      <li>Engineered Java applications from intern to full employee, grounding skills in OOP design and business logic.</li>
+      <li>Grew into a multi-skilled developer through client collaboration and domain-specific problem solving.</li>
+      <li>Built and maintained features with Angular, React, Python, MySQL, Git and Java.</li>
+      <li>Turned sustained client communication into holistic, user-centric delivery.</li>
+    </ul>
+  </article>
+</section>
+
+<!-- 4 · cheese · skills -->
+<section data-i="3">
+  <article class="card">
+    <span class="emoji">🧀</span>
+    <h2>Technical Proficiency</h2>
+    <p><b>Languages:</b> <span class="tag">Python</span><span class="tag">C++</span><span class="tag">Java</span><span class="tag">Bash</span><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">C#</span><span class="tag">Emacs Lisp</span><span class="tag">Lua</span><span class="tag">Shell</span></p>
+    <p style="margin-top:.6rem"><b>Frameworks & ecosystem:</b> <span class="tag">Angular</span><span class="tag">React</span><span class="tag">Git</span><span class="tag">HTTP</span><span class="tag">MySQL</span><span class="tag">AI Agents</span><span class="tag">NixOS</span></p>
+    <p style="margin-top:.6rem"><b>Daily drivers:</b> NixOS · xfce4-terminal · Vim (advanced workflow) · Emacs</p>
+  </article>
+</section>
+
+<!-- 5 · patty · competencies -->
+<section data-i="4">
+  <article class="card">
+    <span class="emoji">🥩</span>
+    <h2>Core Competencies</h2>
+    <h3>The meat of it</h3>
+    <ul>
+      <li><b>Technical excellence:</b> rapid skill acquisition from intern to full-stack; AI integration for strategic workflows.</li>
+      <li><b>Strategic approach:</b> critical thinking and pattern recognition across complex domains; reliable, standard-maintaining execution.</li>
+      <li><b>Personal attributes:</b> vibe-driven coding, team energy, playful engineering, chaos management.</li>
+    </ul>
+  </article>
+</section>
+
+<!-- 6 · bottom bun · education, presence, languages -->
+<section data-i="5">
+  <article class="card">
+    <span class="emoji">🍞</span>
+    <h2>Education & Extras</h2>
+    <h3>HAMK — ICT Engineering (60%)</h3>
+    <p>Rigorous technical foundation; early specialization in C++, Java and web frameworks.</p>
+    <h3>Digital presence</h3>
+    <p><a href="https://github.com/vilppolahti">github.com/vilppolahti</a> (core portfolio) · <a href="https://github.com/vohvelikissa">github.com/vohvelikissa</a> (experimental) · YouTube &amp; Instagram <b>@vilppes</b></p>
+    <h3>Languages</h3>
+    <p>🇫🇮 Finnish — native · 🇬🇧 English — professional fluency</p>
+    <p style="margin-top:1rem;font-weight:900;color:#a05a1e">Hungry for the next project? → pessi.vilppolahti@gmail.com</p>
+  </article>
+</section>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var layers = Array.prototype.slice.call(document.querySelectorAll('.layer'));
+  var cards  = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section'));
+  var progress = document.getElementById('progress');
+  var hint = document.getElementById('hint');
+  var nav = document.getElementById('nav');
+  var n = layers.length, mid = (n - 1) / 2;
+
+  // sesame seeds on the top bun
+  var bun = document.getElementById('topbun');
+  for (var s = 0; s < 12; s++){
+    var seed = document.createElement('span');
+    seed.className = 'seed';
+    seed.style.left = (8 + Math.random() * 80) + '%';
+    seed.style.top = (12 + Math.random() * 55) + '%';
+    seed.style.transform = 'rotate(' + (Math.random() * 180) + 'deg)';
+    bun.appendChild(seed);
+  }
+
+  // side nav dots
+  sections.forEach(function(sec, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Go to section ' + (i + 1));
+    b.addEventListener('click', function(){
+      sec.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'center'});
+    });
+    nav.appendChild(b);
+  });
+  var dots = Array.prototype.slice.call(nav.children);
+
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    var spread = reduced ? 1 : p;
+    var spacing = Math.min(window.innerHeight * 0.16, 150);
+    var scale = 1 - spread * 0.18;
+
+    layers.forEach(function(el, i){
+      var off = i - mid;
+      var y = off * spread * spacing;
+      var rot = off * spread * 5;
+      el.style.transform = 'translate(-50%, calc(-50% + ' + y.toFixed(1) + 'px)) rotate(' + rot.toFixed(2) + 'deg)';
+      el.style.opacity = String(1 - spread * 0.15);
+    });
+    document.getElementById('burger').style.transform = 'scale(' + scale.toFixed(3) + ')';
+    document.querySelector('.stage').style.opacity = String(1 - spread * 0.35);
+
+    cards.forEach(function(card, i){
+      var t = Math.min(1, Math.max(0, (spread * (n + 0.6) - i) / 0.9));
+      if (reduced) t = 1;
+      card.classList.toggle('show', t > 0.15);
+      if (!reduced){
+        card.style.transitionDelay = '0ms';
+      }
+    });
+
+    dots.forEach(function(d, i){
+      var active = spread >= (i - 0.4) / n;
+      d.classList.toggle('active', active);
+    });
+
+    progress.style.width = (p * 100).toFixed(2) + '%';
+    hint.style.opacity = p > 0.06 ? '0' : '1';
+  }
+  function onScroll(){
+    if (!ticking){ ticking = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+</script>
 </body>
 </html>
